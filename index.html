@@ -1,16 +1,99 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
-  <title>replit</title>
-  <link href="style.css" rel="stylesheet" type="text/css" />
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Buy or Sell Game</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-  Hello world
+  <div class="wrap">
+    <div class="header">
+      <h1>Buy or Sell Game</h1>
+      <button id="trendBtn" class="icon-btn" title="Market trend">🔄</button>
+    </div>
+
+    <div class="topbar">
+      <div class="stats">
+        <div class="lab">Price</div><div class="val price" id="price">$—</div>
+        <div class="lab">Cash</div><div class="val" id="cash">$—</div>
+        <div class="lab">Position</div><div class="val" id="position">—</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <div class="title">Price micro-chart</div>
+          <canvas id="chart" width="800" height="240"></canvas>
+          <div class="progress"><span id="progressBar"></span></div>
+        </div>
+
+        <div class="eventsRow">
+          <div class="events">
+            <div class="title">Recent events</div>
+            <div class="feed" id="feed"></div>
+          </div>
+          <div class="clock">
+            <div class="clockTitle">Market clock</div>
+            <div class="clockBox"><div class="clockTime" id="clockTime">--:--:--</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SESSION CARD: termina esattamente dopo i 4 bottoni -->
+      <div class="card side">
+        <div class="title">Session</div>
+        <div class="stats">
+          <div class="lab">Avg entry</div><div class="val" id="avg">—</div>
+          <div class="lab">Unrealized P/L</div><div class="val" id="upl">—</div>
+          <div class="lab">Equity</div><div class="val" id="equity">$—</div>
+          <div class="lab">Tick</div><div class="val" id="tick">0</div>
+          <div class="lab">Next target</div><div class="val" id="target">$—</div>
+        </div>
+
+        <div class="controls">
+          <div class="qtyWrap">
+            <span class="lab">QTY</span>
+            <button class="qtyBtn" id="qtyMinus">−</button>
+            <div class="qtyNum" id="qtyNum">1</div>
+            <button class="qtyBtn" id="qtyPlus">+</button>
+          </div>
+
+          <div class="actions-row">
+            <button id="buyBtn" class="btn-primary buy-big" title="Buy order">Buy</button>
+            <button id="sellBtn" class="btn-primary sell-big" title="Sell order">Sell</button>
+            <button id="shareBtn" class="btn-share" title="Share moment">Share</button>
+            <button id="resetBtn" class="btn-reset" title="Reset game">Reset</button>
+          </div>
+        </div>
+      </div>
+      <!-- FINE SESSION CARD -->
+    </div>
+
+    <!-- Volume fuori dai pannelli -->
+    <div class="global-vol compact">
+      <span class="lab">Vol</span>
+      <input id="vol" type="range" min="0" max="100" value="6" />
+      <button id="soundBtn" class="icon-btn" title="Sound on/off">🔊</button>
+    </div>
+
+    <div class="footer">
+      Local seed enabled. Hotkeys: B=Buy, S=Sell, A/D=Qty −/+.
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+
+  <div class="shareOverlay" id="shareOverlay">
+    <div class="shareCard">
+      <div class="shareTitle">Share moment</div>
+      <div class="shareEquity" id="shareEquity">$—</div>
+      <div class="sharePct" id="sharePct">—%</div>
+      <div class="shareSubtitle" id="shareSubtitle"></div>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
-
 </html>
