@@ -1,0 +1,65 @@
+/* mobile.css */
+/* Responsive styles per schermi ≤ 600px */
+@media (max-width: 600px) {
+  .wrap {
+    max-width: 100%;
+    padding: 16px 8px 32px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .topbar {
+    display: none;
+  }
+  .header h1 {
+    font-size: 1.4rem;
+  }
+  .header .icon-btn {
+    width: 28px;
+    height: 28px;
+  }
+  .card {
+    padding: 12px;
+  }
+  canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/9;
+  }
+  .progress {
+    height: 6px;
+    margin-top: 6px;
+  }
+  .eventsRow {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .side {
+    max-width: 100%;
+  }
+  html {
+    font-size: clamp(14px, 4vw, 16px);
+  }
+  .lab {
+    font-size: 0.75rem;
+  }
+  .val {
+    font-size: 1rem;
+  }
+  .controls {
+    display: none;
+  }
+  .global-vol.compact {
+    padding: 0 8px;
+    margin: 8px auto 0;
+  }
+  .footer {
+    font-size: 0.7rem;
+    padding-top: 8px;
+  }
+}
